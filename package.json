@@ -1,0 +1,12 @@
+{
+  "name": "nec-mcq-app",
+  "version": "1.0.0",
+  "description": "Mobile-first MCQ study & self-test web app for the Nepal Engineering Council (NEC) Computer Engineering license exam.",
+  "private": true,
+  "scripts": {
+    "parse": "node scripts/parse-questions.js",
+    "serve": "npx serve .",
+    "test": "node --test tests/crunch-logic.test.js"
+  },
+  "license": "MIT"
+}

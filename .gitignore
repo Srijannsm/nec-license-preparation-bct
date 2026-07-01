@@ -1,0 +1,11 @@
+# Dependencies (none required, but in case you npm install anything)
+node_modules/
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+
+# Note: data/questions.json and data/questions.js are GENERATED but are
+# intentionally committed so the static site deploys with no build step.

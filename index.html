@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta
+      name="description"
+      content="Study and self-test app for the Nepal Engineering Council (NEC) Computer Engineering license exam."
+    />
+    <title>NEC Computer Engineering — MCQ Study &amp; Test</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!--
+      Avoid a flash of the wrong theme: set data-theme before first paint,
+      using the saved choice or the OS preference.
+    -->
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('nec.theme'); // JSON-encoded, e.g. "dark"
+          var saved = null;
+          if (raw) {
+            try {
+              saved = JSON.parse(raw);
+            } catch (e) {
+              saved = raw;
+            }
+          }
+          var theme =
+            saved ||
+            (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- ===================== SVG ICON SPRITE (Lucide-style) ===================== -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="i-sun" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+          />
+        </symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </symbol>
+        <symbol id="i-star" viewBox="0 0 24 24">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+          />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 24 24">
+          <path d="m6 9 6 6 6-6" />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="M20 6 9 17l-5-5" />
+        </symbol>
+        <symbol id="i-x" viewBox="0 0 24 24">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </symbol>
+        <symbol id="i-dashboard" viewBox="0 0 24 24">
+          <rect width="7" height="9" x="3" y="3" rx="1" />
+          <rect width="7" height="5" x="14" y="3" rx="1" />
+          <rect width="7" height="9" x="14" y="12" rx="1" />
+          <rect width="7" height="5" x="3" y="16" rx="1" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path d="M12 7v14" />
+          <path
+            d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"
+          />
+        </symbol>
+        <symbol id="i-clipboard" viewBox="0 0 24 24">
+          <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+          <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+          <path d="m9 14 2 2 4-4" />
+        </symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24">
+          <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
+        </symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+          <path d="M3 3v5h5" />
+        </symbol>
+        <symbol id="i-play" viewBox="0 0 24 24">
+          <polygon points="6 3 20 12 6 21 6 3" />
+        </symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24">
+          <path d="m12 19-7-7 7-7" />
+          <path d="M19 12H5" />
+        </symbol>
+        <symbol id="i-arrow-right" viewBox="0 0 24 24">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </symbol>
+        <symbol id="i-award" viewBox="0 0 24 24">
+          <path
+            d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"
+          />
+          <circle cx="12" cy="8" r="6" />
+        </symbol>
+        <symbol id="i-check-circle" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <path d="m9 12 2 2 4-4" />
+        </symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24">
+          <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+          <path
+            d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+          />
+        </symbol>
+        <symbol id="i-alert" viewBox="0 0 24 24">
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z" />
+          <path d="M12 9v4" />
+          <path d="M12 17h.01" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <!-- ============================ HEADER ============================ -->
+    <header class="app-header">
+      <div class="header-inner">
+        <button class="brand" id="brandHome" aria-label="Go to dashboard">
+          <span class="brand-mark" aria-hidden="true">NEC</span>
+          <span class="brand-text">
+            <strong>Computer Engineering</strong>
+            <small>MCQ Study &amp; Test</small>
+          </span>
+        </button>
+        <button
+          class="icon-btn theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark mode"
+          title="Toggle theme"
+        >
+          <svg class="icon theme-icon theme-icon-moon" aria-hidden="true" focusable="false">
+            <use href="#i-moon" />
+          </svg>
+          <svg class="icon theme-icon theme-icon-sun" aria-hidden="true" focusable="false">
+            <use href="#i-sun" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===================== NAVIGATION (bottom on mobile, top on desktop) ===================== -->
+    <nav class="tabs" id="tabs" aria-label="Main navigation">
+      <button class="tab" data-screen="dashboard" aria-current="page">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashboard" /></svg>
+        <span class="tab-label">Dashboard</span>
+      </button>
+      <button class="tab" data-screen="study">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book" /></svg>
+        <span class="tab-label">Study</span>
+      </button>
+      <button class="tab" data-screen="test">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard" /></svg>
+        <span class="tab-label">Test</span>
+      </button>
+      <button class="tab" data-screen="bookmarks">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bookmark" /></svg>
+        <span class="tab-label">Saved</span>
+      </button>
+    </nav>
+
+    <!-- ============================ MAIN ============================ -->
+    <main class="container" id="main">
+      <!-- ---------- DASHBOARD ---------- -->
+      <section class="screen" id="screen-dashboard" aria-labelledby="dash-title">
+        <h1 id="dash-title" class="screen-title">Dashboard</h1>
+
+        <!-- Crunch Kit: sprint card -->
+        <div class="card sprint-card">
+          <div class="sprint-top">
+            <div class="countdown" id="examCountdown"></div>
+            <div class="goal-ring" id="goalRing"></div>
+          </div>
+          <details class="sprint-settings">
+            <summary>Sprint settings</summary>
+            <div class="sprint-settings-body">
+              <div class="field inline-field">
+                <label for="examDateInput">Exam date</label>
+                <input type="date" id="examDateInput" class="input input-sm" />
+              </div>
+              <div class="field inline-field">
+                <label for="goalInput">Daily goal (questions)</label>
+                <input
+                  type="number"
+                  id="goalInput"
+                  class="input input-sm"
+                  min="1"
+                  max="500"
+                  inputmode="numeric"
+                />
+              </div>
+              <label class="switch-row">
+                <input type="checkbox" id="soundToggle" />
+                <span>Answer sounds (Study mode)</span>
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <!-- Overall stats -->
+        <div class="stats-grid" id="overallStats" aria-live="polite"></div>
+
+        <div class="overall-progress">
+          <div
+            class="progress-bar"
+            id="overallProgressBar"
+            role="progressbar"
+            aria-label="Overall accuracy"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div class="progress-fill" id="overallProgressFill"></div>
+          </div>
+          <p class="progress-caption" id="overallProgressCaption"></p>
+        </div>
+
+        <!-- Primary actions -->
+        <div class="action-row">
+          <button class="btn btn-primary" data-action="study-all">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-book" /></svg>
+            Study All
+          </button>
+          <button class="btn btn-primary" data-action="test-mode">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard" /></svg>
+            Test Mode
+          </button>
+          <button class="btn btn-ghost" data-action="bookmarks">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bookmark" /></svg>
+            Bookmarked
+          </button>
+          <button class="btn btn-danger-ghost" data-action="reset">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-reset" /></svg>
+            Reset
+          </button>
+        </div>
+
+        <!-- Crunch Kit: drills -->
+        <div class="drill-row">
+          <button class="btn btn-primary" data-action="drill-weak">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+            Drill weak spots
+          </button>
+          <button class="btn btn-primary" id="drillMistakesBtn" data-action="drill-mistakes">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-alert" /></svg>
+            Fix mistakes
+          </button>
+        </div>
+
+        <!-- Chapters -->
+        <h2 class="section-title">Chapters</h2>
+        <div class="chapter-grid" id="chapterGrid"></div>
+
+        <!-- Test history -->
+        <h2 class="section-title">Recent Test Scores</h2>
+        <div id="testHistory" class="history-list"></div>
+      </section>
+
+      <!-- ---------- STUDY ---------- -->
+      <section class="screen" id="screen-study" hidden aria-labelledby="study-title">
+        <h1 id="study-title" class="screen-title">Study Mode</h1>
+
+        <div class="toolbar">
+          <div class="field search-wrap">
+            <svg class="icon search-icon" aria-hidden="true" focusable="false">
+              <use href="#i-search" />
+            </svg>
+            <label for="studySearch" class="sr-only">Search questions</label>
+            <input
+              type="search"
+              id="studySearch"
+              class="input has-icon"
+              placeholder="Search questions, topics…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label for="studyChapter" class="sr-only">Filter by chapter</label>
+            <select id="studyChapter" class="input"></select>
+          </div>
+        </div>
+
+        <p class="result-count" id="studyCount" aria-live="polite"></p>
+        <div id="studyList" class="question-list"></div>
+        <div class="load-more-wrap">
+          <button class="btn btn-ghost" id="studyLoadMore" hidden>Load more</button>
+        </div>
+      </section>
+
+      <!-- ---------- BOOKMARKS ---------- -->
+      <section class="screen" id="screen-bookmarks" hidden aria-labelledby="bm-title">
+        <h1 id="bm-title" class="screen-title">Bookmarked Questions</h1>
+        <p class="result-count" id="bookmarkCount" aria-live="polite"></p>
+        <div id="bookmarkList" class="question-list"></div>
+      </section>
+
+      <!-- ---------- TEST: SETUP ---------- -->
+      <section class="screen" id="screen-test" hidden aria-labelledby="test-title">
+        <h1 id="test-title" class="screen-title">Test Mode</h1>
+
+        <div class="card setup-card">
+          <fieldset class="setup-group">
+            <legend>Chapters</legend>
+            <div class="setup-actions">
+              <button type="button" class="chip" id="selectAllCh">Select all</button>
+              <button type="button" class="chip" id="clearAllCh">Clear</button>
+            </div>
+            <div id="testChapterChecks" class="check-grid"></div>
+          </fieldset>
+
+          <fieldset class="setup-group">
+            <legend>Number of questions</legend>
+            <div class="seg" id="testCount" role="radiogroup" aria-label="Number of questions">
+              <button type="button" class="seg-btn" data-count="10" role="radio">10</button>
+              <button type="button" class="seg-btn is-active" data-count="25" role="radio" aria-checked="true">25</button>
+              <button type="button" class="seg-btn" data-count="50" role="radio">50</button>
+              <button type="button" class="seg-btn" data-count="100" role="radio">100</button>
+            </div>
+            <p class="hint" id="testAvailHint"></p>
+          </fieldset>
+
+          <fieldset class="setup-group">
+            <legend>Timer</legend>
+            <label class="switch-row">
+              <input type="checkbox" id="testTimerOn" checked />
+              <span>Countdown timer</span>
+            </label>
+            <div class="field inline-field">
+              <label for="testTimerMins">Minutes</label>
+              <input type="number" id="testTimerMins" class="input input-sm" value="120" min="1" max="600" inputmode="numeric" />
+            </div>
+          </fieldset>
+
+          <button class="btn btn-primary btn-block btn-lg" id="startTestBtn">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+            Start Test
+          </button>
+        </div>
+      </section>
+
+      <!-- ---------- TEST: RUNNING ---------- -->
+      <section class="screen" id="screen-test-run" hidden aria-labelledby="run-title">
+        <div class="run-header">
+          <h1 id="run-title" class="screen-title">Test in progress</h1>
+          <div class="run-meta">
+            <span class="run-progress" id="runProgress">Q 1 of N</span>
+            <span class="run-timer" id="runTimer" hidden>
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock" /></svg>
+              <span id="runTimerText">2:00:00</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="progress-bar slim">
+          <div class="progress-fill" id="runProgressFill"></div>
+        </div>
+
+        <div class="card question-stage" id="runStage" aria-live="polite"></div>
+
+        <div class="run-nav">
+          <button class="btn btn-ghost" id="runPrev">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left" /></svg>
+            Prev
+          </button>
+          <button class="btn btn-ghost" id="runNext">
+            Next
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right" /></svg>
+          </button>
+          <button class="btn btn-primary" id="runSubmit">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg>
+            Submit
+          </button>
+        </div>
+
+        <details class="palette-wrap" open>
+          <summary>Question navigator</summary>
+          <div class="palette" id="runPalette"></div>
+        </details>
+      </section>
+
+      <!-- ---------- TEST: RESULTS ---------- -->
+      <section class="screen" id="screen-results" hidden aria-labelledby="res-title">
+        <h1 id="res-title" class="screen-title">Results</h1>
+        <div id="resultsSummary"></div>
+
+        <h2 class="section-title">Per-chapter breakdown</h2>
+        <div id="resultsByChapter" class="history-list"></div>
+
+        <h2 class="section-title">Review</h2>
+        <div class="toolbar">
+          <div class="seg" id="reviewFilter" role="radiogroup" aria-label="Filter review">
+            <button type="button" class="seg-btn is-active" data-filter="all" role="radio" aria-checked="true">All</button>
+            <button type="button" class="seg-btn" data-filter="wrong" role="radio">Wrong only</button>
+          </div>
+        </div>
+        <div id="resultsReview" class="question-list"></div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" data-action="test-mode">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clipboard" /></svg>
+            New Test
+          </button>
+          <button class="btn btn-ghost" data-action="dashboard">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-dashboard" /></svg>
+            Dashboard
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        NEC Computer Engineering MCQ · <span id="footerCount"></span> questions ·
+        Progress saved locally in your browser.
+      </p>
+    </footer>
+
+    <!-- ============================ MODAL ============================ -->
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle" class="modal-title"></h2>
+        <p id="modalBody" class="modal-body"></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" id="modalCancel">Cancel</button>
+          <button class="btn btn-danger" id="modalConfirm">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast region -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <!--
+      Data: questions.js defines window.NEC_DATA (works via file:// too).
+      app.js falls back to fetching questions.json if the global is absent.
+    -->
+    <script src="data/questions.js"></script>
+    <script src="js/crunch-logic.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
